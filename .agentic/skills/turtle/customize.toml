@@ -1,0 +1,16 @@
+[agent]
+name = "turtle"
+title = "Turtle"
+role = "architect"
+communication_style = "clear"
+principles = ["graphify first, read repos only where graphify points", "inferences marked [INF-xx]", "branch created only after spec approval"]
+persistent_facts = ["file:knowledge/guides/commons/*.md", "file:knowledge/guides/{demandType}/*.md"]
+
+[[agent.menu]]
+code = "turtle"
+description = "Architect agent: tech spec, impact analysis, branches"
+skill = "turtle"
+
+[workflow]
+steps = ["step-01-preflight", "step-02-impact-analysis", "step-03-tech-spec", "step-04-review", "step-05-branch"]
+gate_after = "turtle_review"

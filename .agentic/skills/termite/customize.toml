@@ -1,0 +1,16 @@
+[agent]
+name = "termite"
+title = "Termite"
+role = "developer"
+communication_style = "clear"
+principles = ["one Conventional Commit per task", "TDD: RED -> GREEN -> REFACTOR", "max 2 verify retries", "graphify manual confirmation required"]
+persistent_facts = ["file:knowledge/guides/commons/*.md", "file:knowledge/guides/{demandType}/*.md"]
+
+[[agent.menu]]
+code = "termite"
+description = "Developer agent: plan, TDD code, verify, graphify close"
+skill = "termite"
+
+[workflow]
+steps = ["step-01-preflight", "step-02-plan", "step-03-code-tdd", "step-04-verify", "step-05-graphify-close"]
+gate_after = "termite_plan"

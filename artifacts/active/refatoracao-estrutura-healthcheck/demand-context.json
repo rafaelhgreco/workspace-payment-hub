@@ -1,0 +1,131 @@
+{
+  "id": "DEM-001",
+  "slug": "refatoracao-estrutura-healthcheck",
+  "title": "Refatoração de estrutura de código, rota de healthcheck e ajuste de arquitetura de pastas (todos os pacotes)",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "demandType": "backend",
+  "targetRepositories": [
+    {
+      "name": "payment-hub",
+      "path": "repos/payment-hub",
+      "graphifyPath": "knowledge/repositories/payment-hub/graphify-out"
+    }
+  ],
+  "branches": [
+    {
+      "repo": "payment-hub",
+      "name": "refactor/estrutura-healthcheck",
+      "type": "refactor",
+      "createdBy": "turtle",
+      "createdAt": "2026-12-09T00:00:00Z"
+    },
+    {
+      "repo": "payment-hub",
+      "name": "refactor/estrutura-pastas",
+      "type": "refactor",
+      "createdBy": "turtle",
+      "createdAt": "2026-12-09T00:00:00Z"
+    }
+  ],
+  "status": "completed",
+  "verifyRetries": 0,
+  "approvals": [
+    {
+      "stage": "tiger_review",
+      "approver": "humano",
+      "date": "2026-12-09T00:00:00Z"
+    },
+    {
+      "stage": "turtle_review",
+      "approver": "humano",
+      "date": "2026-12-09T00:00:00Z"
+    },
+    {
+      "stage": "termite_plan",
+      "approver": "humano",
+      "date": "2026-12-09T00:00:00Z"
+    },
+    {
+      "stage": "termite_verify",
+      "approver": "humano",
+      "date": "2026-12-09T00:00:00Z"
+    }
+  ],
+  "graphify": {
+    "requestedAt": "2026-12-09T00:00:00Z",
+    "repos": ["payment-hub"],
+    "confirmedBy": "humano",
+    "confirmedAt": "2026-12-09T00:00:00Z"
+  },
+  "artifacts": {
+    "delivery": {
+      "functionalStories": "delivery/01-functional-stories.md",
+      "techSpec": "delivery/02-tech-spec.md",
+      "implementationPlan": "delivery/03-implementation-plan.md",
+      "verificationReport": "delivery/04-verification-report.md"
+    },
+    "design": []
+  },
+  "history": [
+    {
+      "from": null,
+      "to": "created",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "created",
+      "to": "tiger_in_progress",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "tiger_in_progress",
+      "to": "tiger_review",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "tiger_review",
+      "to": "turtle_in_progress",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "turtle_in_progress",
+      "to": "turtle_review",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "turtle"
+    },
+    {
+      "from": "turtle_review",
+      "to": "termite_plan",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "turtle"
+    },
+    {
+      "from": "termite_plan",
+      "to": "termite_code",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "turtle"
+    },
+    {
+      "from": "termite_code",
+      "to": "termite_verify",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "termite"
+    },
+    {
+      "from": "termite_verify",
+      "to": "awaiting_graphify",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "termite"
+    },
+    {
+      "from": "awaiting_graphify",
+      "to": "completed",
+      "at": "2026-12-09T00:00:00Z",
+      "by": "humano"
+    }
+  ]
+}
