@@ -1,46 +1,86 @@
 # Structure Guide — Backend
 
-Folder and file structure for Payment Hub backend demands. General structure rules are in `knowledge/guides/commons/structure-guide.md`.
+Canonical folder and package structure for Payment Hub backend demands. These
+Java and Hexagonal Architecture conventions take precedence over generic
+workspace structure or file-naming rules when they conflict.
 
-## 1. Java package structure
+## 1. Canonical package structure
 
-```
+Organize packages by Hexagonal Architecture layer, then by responsibility.
+Keep the core (`domain` and `application`) independent of frameworks and
+adapters.
+
+```text
 com.v1.paymenthub
-├── PaymentHubApplication.java          (@SpringBootApplication)
-├── config/                              (@Configuration that wires core beans)
-├── domain/                              (pure Java, no framework)
-│   ├── model/                           Money, PaymentId, PaymentStatus, Payment
-│   ├── policy/                          PaymentReviewPolicy
-│   ├── event/                           PaymentProcessedEvent
-│   └── exception/                       DomainException and subclasses
+├── PaymentHubApplication.java
+├── config/
+├── domain/
+│   ├── model/
+│   ├── policy/
+│   ├── event/
+│   └── exception/
 ├── application/
-│   ├── port/in/                         ReceivePaymentUseCase, ReceivePaymentCommand, ReceivePaymentResult
-│   ├── port/out/                        PaymentRepository, PaymentEventPublisher, MerchantNotifier
-│   └── service/                         ReceivePaymentService
+│   ├── port/
+│   │   ├── in/
+│   │   └── out/
+│   └── service/
 └── adapter/
-    ├── in/web/                          WebhookController, DTOs, error handling
-    ├── in/camel/                        routes per provider and mappers (ProviderAInboundRoute, etc.)
-    ├── out/persistence/                 PaymentEntity, SpringDataPaymentRepository, mapper, JpaPaymentRepositoryAdapter
-    ├── out/messaging/                   CamelPaymentEventPublisherAdapter
-    └── out/http/                        MerchantNotifier (merchant HTTP client)
+    ├── in/
+    │   ├── web/
+    │   └── camel/
+    └── out/
+        ├── repository/
+        ├── messaging/
+        └── http/
 ```
 
-## 2. Package conventions
+Examples:
 
-- Packages lowercase, no underscores, singular (`policy`, not `policies`).
-- Root: `com.v1.paymenthub`.
-- Layer before technology: `adapter.out.persistence`, never `jpa.adapter`.
-- Test packages mirror `src/main` packages.
+- `application/port/in/`: input port interfaces and their command/result types,
+  such as `ReceivePaymentUseCase`, `ReceivePaymentCommand`, and
+  `ReceivePaymentResult`.
+- `application/port/out/`: interfaces the core needs from external systems,
+  such as `PaymentRepository` and `PaymentEventPublisher`.
+- `application/service/`: use-case implementations/orchestrators that
+  implement input ports, such as `ReceivePaymentService`.
+- `adapter/out/repository/`: implementations of repository output ports,
+  including persistence-specific entities, mappers, and Spring Data interfaces
+  when needed.
 
-## 3. Code rules by layer (summary)
+Create additional responsibility subpackages only when there are enough files
+to justify them; retain the layer boundary and do not create duplicate paths
+such as `adapter/out/persistence/repository/` for the same repository role.
 
-| Layer | Can import framework? | Lombok? | Can contain business rules? |
+## 2. Dependency direction and responsibilities
+
+| Layer | May depend on | Framework imports | Business rules |
 |---|---|---|---|
-| `domain` | No | No | Yes |
-| `application` | No | No | Yes (orchestration) |
-| `adapter.in` | Yes (Spring, Camel) | Yes | No |
-| `adapter.out` | Yes (JPA, Camel) | Yes | No |
-| `config` | Yes (Spring) | No | No |
+| `domain` | None | No | Yes: invariants, policies, domain events |
+| `application/port` | `domain` types when required | No | Defines input/output contracts |
+| `application/service` | `domain`, `application/port` | No | Yes: use-case orchestration |
+| `adapter/in` | Input ports and boundary types | Yes | No; translate input and delegate |
+| `adapter/out` | Output ports and domain types | Yes | No; implement external interactions |
+| `config` | All layers and frameworks | Yes | No; wire implementations |
+
+Dependency flow:
+
+1. An input adapter invokes an input port.
+2. The use case implements that input port and coordinates domain behavior.
+3. The use case calls output ports defined by the application core.
+4. Output adapters implement those ports; configuration wires implementations.
+
+The core must never import an adapter or framework. Adapters depend inward;
+the application must not depend on concrete adapter implementations.
+
+## 3. Package conventions
+
+- Packages are lowercase, have no underscores, and use singular responsibility
+  names (`service`, `repository`, `port`).
+- Root package: `com.v1.paymenthub`.
+- Put the architectural layer before technology/responsibility:
+  `adapter/out/repository`, never `jpa/adapter`.
+- Java package names must match the directory path.
+- Tests mirror the production package path under `src/test/java`.
 
 ## 4. Java file conventions
 

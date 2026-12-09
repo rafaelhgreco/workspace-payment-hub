@@ -16,6 +16,11 @@ The project uses **Hexagonal Architecture (Ports & Adapters)**:
 
 Inversion of dependency: the core defines interfaces and adapters implement them. Nothing in the core imports an adapter or a framework.
 
+The canonical package tree and dependency direction are defined in
+`knowledge/guides/backend/structure-guide.md`. In particular, keep ports under
+`application/port/`, use-case implementations under `application/service/`,
+and output repository adapters under `adapter/out/repository/`.
+
 ## 2. Layers and responsibilities
 
 | Layer | Package | Responsibility | Can depend on | Allowed technology |
@@ -26,25 +31,26 @@ Inversion of dependency: the core defines interfaces and adapters implement them
 | Output adapter | `adapter.out` | Implement output ports | `application`, `domain` | JPA, Camel, HTTP client, MapStruct, Lombok |
 | Configuration | `config` | Wire beans (connect core to adapters) | all | Spring |
 
-## 2a. Estrutura de subpastas por responsabilidade (todos os pacotes)
+## 2a. Estrutura de subpastas por responsabilidade
 
-Cada pacote de camada (`domain`, `application`, `adapter.in`, `adapter.out`, `config`) deve organizar seus arquivos em **subpastas nomeadas por responsabilidade**. Essa convenção se aplica a **todo o projeto** (código de produção e testes), e não apenas aos adaptadores.
+Siga a árvore canônica de `knowledge/guides/backend/structure-guide.md`:
 
-| Pacote da camada | Subpastas típicas | Exemplo de arquivo |
-|------------------|-------------------|-------------------|
-| `domain` | `model/`, `exception/`, `event/`, `policy/` | `domain/model/Money.java` |
-| `application` | `port/in/`, `port/out/`, `command/`, `result/`, `usecase/`, `service/` | `application/command/ReceivePaymentCommand.java`, `application/usecase/ReceivePaymentUseCase.java` |
-| `adapter.in` | `controller/` | `adapter/in/controller/HealthController.java` |
-| `adapter.out` | `repository/`, `event/` | `adapter/out/repository/InMemoryPaymentRepository.java` |
-| `config` | (raiz, ou subpastas se necessário) | `config/AppConfig.java` |
+| Local | Responsabilidade | Exemplo |
+|---|---|---|
+| `domain/model/`, `domain/policy/`, `domain/event/`, `domain/exception/` | Modelo e regras de domínio | `domain/model/Money.java` |
+| `application/port/in/` | Contratos de entrada e tipos de comando/resultado | `ReceivePaymentUseCase.java` |
+| `application/port/out/` | Contratos requeridos pelo core | `PaymentRepository.java` |
+| `application/service/` | Implementações e orquestração dos casos de uso | `ReceivePaymentService.java` |
+| `adapter/in/web/`, `adapter/in/camel/` | Adaptadores de entrada por canal | `WebhookController.java` |
+| `adapter/out/repository/` | Adaptadores que implementam portas de repositório | `JpaPaymentRepositoryAdapter.java` |
+| `adapter/out/messaging/`, `adapter/out/http/` | Outros adaptadores de saída | `CamelPaymentEventPublisherAdapter.java` |
+| `config/` | Wiring e configuração de framework | `PaymentConfig.java` |
 
-**Regras gerais:**
-
-1. **Subpasta por responsabilidade:** agrupe arquivos que desempenham o mesmo papel sob uma subpasta com nome descritivo (ex: `controller`, `repository`, `model`, `exception`).
-2. **Pacote Java reflete o caminho da pasta:** o `package` deve corresponder ao caminho de pastas, ex: `com.v1.paymenthub.domain.model`.
-3. **Aplica a testes também:** os testes em `src/test` espelham a mesma estrutura de subpastas do código de produção.
-4. **Classes soltas na raiz:** classes que não se encaixam em nenhuma subpasta específica ficam na raiz do pacote da camada (ex: `PaymenthubApplication.java` na raiz de `com.v1.paymenthub`).
-5. **Genérico e extensível:** sempre que surgir um novo tipo de responsabilidade, crie uma nova subpasta nomeada por essa responsabilidade, em vez de adicionar arquivos soltos na raiz.
+`port/`, `service/` e `repository/` são subpastas explícitas, não nomes
+alternativos para camadas. O caminho do pacote Java reflete a pasta e os testes
+espelham os pacotes de produção em `src/test/java`. Não misture implementações
+de caso de uso com contratos de porta, nem interfaces de saída com seus
+adaptadores concretos.
 
 
 ## 3. Payment input flow

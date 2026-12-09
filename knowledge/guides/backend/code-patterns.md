@@ -84,6 +84,10 @@ Code patterns specific to Java / Spring Boot backend of Payment Hub. General rul
 
 ## 4. Package structure
 
+Use this canonical Hexagonal Architecture structure. `port/` contains core
+contracts, `service/` contains their application implementations, and
+`repository/` contains outbound repository adapters.
+
 ```
 com.v1.paymenthub
 ├── <class @SpringBootApplication>
@@ -94,13 +98,14 @@ com.v1.paymenthub
 │   ├── event/          PaymentProcessedEvent
 │   └── exception/      DomainException and subclasses
 ├── application/
-│   ├── port/in/        ReceivePaymentUseCase, ReceivePaymentCommand, ReceivePaymentResult
-│   ├── port/out/       PaymentRepository, PaymentEventPublisher
+│   ├── port/
+│   │   ├── in/         ReceivePaymentUseCase, ReceivePaymentCommand, ReceivePaymentResult
+│   │   └── out/        PaymentRepository, PaymentEventPublisher
 │   └── service/        ReceivePaymentService
 └── adapter/
     ├── in/web/         webhook controller, DTOs, error handling
     ├── in/camel/       routes per provider and mappers
-    ├── out/persistence/ JPA entity, Spring Data, mapper, adapter
+    ├── out/repository/ repository adapters, persistence entities and mappers
     ├── out/messaging/   event publisher via Camel
     └── out/http/       merchant notifier client
 ```

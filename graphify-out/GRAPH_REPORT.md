@@ -1,7 +1,7 @@
 # Graph Report - workspace-payment-hub  (2026-12-09)
 
 ## Corpus Check
-- 64 files · ~18,163 words
+- 64 files · ~18,378 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
@@ -9,6 +9,11 @@
 - 380 nodes · 329 edges · 59 communities (40 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `04870809`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - EP-03 Ajuste de arquitetura de pastas para todos os pacotes
@@ -73,8 +78,8 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Development Guide — Backend` - 14 edges
-2. `Agentic workspace` - 11 edges
-3. `Fluxo Agentico — Agnóstico de Modelo` - 11 edges
+2. `Fluxo Agentico — Agnóstico de Modelo` - 11 edges
+3. `Agentic workspace` - 11 edges
 4. `Tarefas de implementação` - 10 edges
 5. `Tech Spec — Refatoração de estrutura de código e rota de healthcheck` - 8 edges
 6. `BMAD-METHOD reference (technical patterns only)` - 8 edges
@@ -97,7 +102,7 @@ Nodes (21): Business rules, EP-01 Refatoração de estrutura de código, EP-02 R
 
 ### Community 1 - "Development Guide — Backend"
 Cohesion: 0.12
-Nodes (16): 10. Messaging (Camel + RabbitMQ), 11. REST API, 12. Local environment, 1. Architecture adopted, 2. Layers and responsibilities, 2a. Estrutura de subpastas por responsabilidade (todos os pacotes), 3. Payment input flow, 4. Processing inside the use case (+8 more)
+Nodes (16): 10. Messaging (Camel + RabbitMQ), 11. REST API, 12. Local environment, 1. Architecture adopted, 2. Layers and responsibilities, 2a. Estrutura de subpastas por responsabilidade, 3. Payment input flow, 4. Processing inside the use case (+8 more)
 
 ### Community 2 - "Tarefas de implementação"
 Cohesion: 0.12
@@ -205,7 +210,7 @@ Nodes (6): Gate, Inputs, Outputs, Purpose, Step 05 — Branch (Turtle), Steps
 
 ### Community 28 - "Structure Guide — Backend"
 Cohesion: 0.29
-Nodes (6): 1. Java package structure, 2. Package conventions, 3. Code rules by layer (summary), 4. Java file conventions, 5. Database and migrations (Flyway), Structure Guide — Backend
+Nodes (6): 1. Canonical package structure, 2. Dependency direction and responsibilities, 3. Package conventions, 4. Java file conventions, 5. Database and migrations (Flyway), Structure Guide — Backend
 
 ### Community 29 - "Code Patterns — Commons"
 Cohesion: 0.29

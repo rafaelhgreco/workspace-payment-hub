@@ -264,21 +264,21 @@
     "semantic_hash": ""
   },
   "knowledge/guides/backend/code-patterns.md": {
-    "mtime": 1796838633.8207011,
-    "seen": 1796846382.85602,
-    "ast_hash": "aebeca86a44cd55a9084fa9560506fe1",
+    "mtime": 1796849161.7495053,
+    "seen": 1796849432.977849,
+    "ast_hash": "6da0b17026703867894966672c0a850c",
     "semantic_hash": ""
   },
   "knowledge/guides/backend/development-guide.md": {
-    "mtime": 1796845424.6535165,
-    "seen": 1796846382.856021,
-    "ast_hash": "0da8ac1d09c9d938e25ca37fdda03605",
+    "mtime": 1796849410.1333656,
+    "seen": 1796849432.977852,
+    "ast_hash": "80a3e7d87d87a3a47276084e72e0eeb6",
     "semantic_hash": ""
   },
   "knowledge/guides/backend/structure-guide.md": {
-    "mtime": 1796838633.8207011,
-    "seen": 1796846382.8560216,
-    "ast_hash": "49fbb9679eb86e91272d956acc7eabb7",
+    "mtime": 1796849408.455353,
+    "seen": 1796849432.9778547,
+    "ast_hash": "caac2cbd1a466639ef56f3cf256e2af8",
     "semantic_hash": ""
   },
   "knowledge/guides/backend/testing-unit-guide.md": {
