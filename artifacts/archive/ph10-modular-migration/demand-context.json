@@ -1,0 +1,131 @@
+{
+  "id": "DEM-002",
+  "slug": "ph10-modular-migration",
+  "title": "PH-10: Migração para arquitetura modular (modules/, infra/, sharedkernel/)",
+  "createdAt": "2026-12-14T00:00:00Z",
+  "demandType": "backend",
+  "targetRepositories": [
+    {
+      "name": "payment-hub",
+      "path": "repos/payment-hub",
+      "graphifyPath": "knowledge/repositories/payment-hub/graphify-out"
+    }
+  ],
+  "branches": [],
+  "status": "done",
+  "verifyRetries": 0,
+  "approvals": [
+    {
+      "stage": "tiger_review",
+      "approver": "humano",
+      "date": "2026-12-14T00:00:00Z"
+    },
+    {
+      "stage": "turtle_review",
+      "approver": "humano",
+      "date": "2026-12-14T00:00:00Z"
+    },
+    {
+      "stage": "termite_plan",
+      "approver": "humano",
+      "date": "2026-12-14T00:00:00Z"
+    },
+    {
+      "stage": "termite_verify",
+      "approver": "humano",
+      "date": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "branches": [
+    {
+      "repo": "payment-hub",
+      "name": "feat/ph10-modular-migration",
+      "type": "feat",
+      "createdBy": "turtle",
+      "createdAt": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "graphify": {
+    "requestedAt": "2026-12-14T00:00:00Z",
+    "repos": ["payment-hub"],
+    "confirmedBy": "humano",
+    "confirmedAt": "2026-12-14T00:00:00Z"
+  },
+  "artifacts": {
+    "delivery": {
+      "functionalStories": "delivery/01-functional-stories.md",
+      "techSpec": "delivery/02-tech-spec.md",
+      "implementationPlan": "delivery/03-implementation-plan.md",
+      "verificationReport": "delivery/04-verification-report.md"
+    },
+    "design": []
+  },
+  "history": [
+    {
+      "from": null,
+      "to": "created",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "created",
+      "to": "tiger_in_progress",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "tiger_in_progress",
+      "to": "tiger_review",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "tiger_review",
+      "to": "turtle_in_progress",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "tiger"
+    },
+    {
+      "from": "turtle_in_progress",
+      "to": "turtle_review",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "turtle"
+    },
+    {
+      "from": "turtle_review",
+      "to": "termite_plan",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "turtle"
+    },
+    {
+      "from": "termite_plan",
+      "to": "termite_code",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "termite"
+    },
+    {
+      "from": "termite_code",
+      "to": "termite_verify",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "termite"
+    },
+    {
+      "from": "termite_verify",
+      "to": "awaiting_graphify",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "termite"
+    },
+    {
+      "from": "awaiting_graphify",
+      "to": "done",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "humano"
+    },
+    {
+      "from": "done",
+      "to": "archived",
+      "at": "2026-12-14T00:00:00Z",
+      "by": "humano"
+    }
+  ]
+}

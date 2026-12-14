@@ -27,7 +27,7 @@
       "createdAt": "2026-12-09T00:00:00Z"
     }
   ],
-  "status": "completed",
+  "status": "archived",
   "verifyRetries": 0,
   "approvals": [
     {
@@ -123,8 +123,14 @@
     },
     {
       "from": "awaiting_graphify",
-      "to": "completed",
+      "to": "done",
       "at": "2026-12-09T00:00:00Z",
+      "by": "humano"
+    },
+    {
+      "from": "done",
+      "to": "archived",
+      "at": "2026-12-14T00:00:00Z",
       "by": "humano"
     }
   ]
