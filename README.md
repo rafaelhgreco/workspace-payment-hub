@@ -1,55 +1,51 @@
 # Workspace Payment Hub
 
-Workspace de orquestracao para entrega de features por agentes (Tiger -> Turtle -> Termite), com gates humanos e estado persistido em JSON. Inspirado em padroes da BMAD Method, mas a BMAD e apenas referencia tecnica (`docs/research/bmad-reference.md`); nada dela esta instalado.
+Workspace de orquestração para entrega de features por agentes — **Tiger** (produto), **Turtle** (arquitetura) e **Termite** (desenvolvimento) — com gates humanos e estado persistido em JSON. Inspirado nos padrões da BMAD Method, usada apenas como referência técnica (`docs/research/bmad-reference.md`); nada dela está instalado.
 
-Este repositorio nao contem codigo de negocio. O codigo alvo vive em repositorios externos vinculados em `repos/` (git-ignored).
+Este repositório não contém código de negócio: o código-alvo vive em repositórios externos vinculados em `repos/` (git-ignored).
 
-## Mapa do repositorio
+## Fluxo agêntico
 
-| Caminho | Conteudo |
-|---|---|
-| `.agentic/` | Skills `tiger`, `turtle`, `termite`, `graphify`; subagents `deep-thinker` e `file-operator`; `settings.json` (hooks); hook `rtk-rewrite.sh`. |
-| `repos/` | Symlinks para os repositorios alvo, gerados a partir de `scripts/dev-repos.json`. Nao versionado. |
-| `artifacts/` | Demandas: `active/<slug>/` e `archive/<slug>/`, cada uma com `demand-context.json` e `delivery/01..04-*.md`. |
-| `knowledge/` | Guias por tema (`guides/{commons,backend,database}`), templates e grafo dos repos alvo (`repositories/<repo>/graphify-out/`). |
-| `schemas/` | Contrato JSON do estado de demanda (`demand-context.schema.json`). |
-| `scripts/` | `link_dev_repos.py` e `dev-repos.json` para criar/remover os symlinks de `repos/`. |
-| `docs/` | Fluxo detalhado (`agentic-flow.md`), decisoes, manuais e pesquisa. |
-| `graphify-out/` | Grafo do proprio workspace gerado pelo graphify (versionado). |
+Cada demanda percorre três fases em sequência, sempre com aprovação humana entre elas. O estado vive exclusivamente em `artifacts/active/<slug>/demand-context.json`, nunca na memória do modelo.
 
-## Passo a passo
+![Mapa do fluxo agêntico: Tiger → Turtle → Termite com gates humanos](docs/manuals/agentic-workflow-map.svg)
 
-1. **Vincular o repositorio alvo**
-   Edite `scripts/dev-repos.json` (`repos.<nome>` -> caminho do repo) e rode:
+```text
+created → tiger_in_progress → tiger_review → turtle_in_progress → turtle_review
+        → termite_plan → termite_code → termite_verify → awaiting_graphify → done → archived
+```
+
+| Fase | Agente | Entregável | Gate humano |
+|---|---|---|---|
+| Produto | **Tiger** | `delivery/01-functional-stories.md` — regras `BR-xx`, épicos/stories `EP/ST/FT-xx`, critérios de aceite em Gherkin, casos de uso `UC-xx` e rastreabilidade | `tiger_review` |
+| Arquitetura | **Turtle** | `delivery/02-tech-spec.md` — impacto por camada, diagramas Mermaid, decomposição, riscos e inferências `INF-xx` | `turtle_review` |
+| Desenvolvimento | **Termite** | `delivery/03-implementation-plan.md`, código em TDD (uma task por vez, um Conventional Commit por task) e `delivery/04-verification-report.md` | `termite_plan` e `termite_verify` |
+
+Regras do fluxo:
+
+- **Turtle** exige `graphify-out` do repo-alvo e só cria as branches `<type>/<slug>` após a aprovação da spec, registrando-as em `branches[]`.
+- **Termite** exige `branches[]` preenchido. Falha no verify volta ao Code por até 2 retentativas (`verifyRetries`).
+- **Fechamento:** após `termite_verify`, o humano roda o graphify nos repos alterados e confirma; a demanda vai para `done` e é movida para `artifacts/archive/<slug>/` (`archived`).
+- Cada transição registra `{from, to, at, by}` em `history[]`; cada aprovação registra `{stage, approver, date}` em `approvals[]`.
+- Demandas grandes podem ser divididas em `artifacts/active/<slug>/<part>/`, com `part` e `dependsOn`: a parte só inicia quando a dependência estiver `done`/`archived`.
+
+## Operação
+
+1. **Vincular o repositório alvo**
+   Edite `scripts/dev-repos.json` (`repos.<nome>` → caminho do repo) e rode:
    ```bash
    python3 scripts/link_dev_repos.py --dry-run   # confere antes
    python3 scripts/link_dev_repos.py             # cria repos/<nome>
-   # opcoes: --force (substitui symlink divergente), --remove (remove)
+   # opções: --force (substitui symlink divergente), --remove (remove)
    ```
 
-2. **Preparar o grafo do repo alvo (exigido antes do Turtle)**
-   Rode o graphify no repo alvo e grave a saida em `knowledge/repositories/<repo>/graphify-out/`. Consulte com `graphify query "<pergunta>"`; atualize com `graphify update .`.
+2. **Preparar o grafo do repo-alvo** (obrigatório antes do Turtle)
+   Rode o graphify no repo-alvo e grave a saída em `knowledge/repositories/<repo>/graphify-out/`. Consulte com `graphify query "<pergunta>"` e atualize com `graphify update .`.
 
 3. **Abrir a demanda**
-   Crie `artifacts/active/<slug>/demand-context.json` seguindo `schemas/demand-context.schema.json` (status inicial `created`, `demandType`, `targetRepositories`). O estado de cada demanda vive somente nesse JSON (`status`, `approvals[]`, `branches[]`, `graphify`, `history[]`), nunca na memoria do modelo.
-   Demandas grandes podem ser divididas: `artifacts/active/<slug>/<part>/` com `part` e `dependsOn` (uma parte so inicia apos a dependencia ficar `done`/`archived`).
+   Crie `artifacts/active/<slug>/demand-context.json` conforme `schemas/demand-context.schema.json` (status inicial `created`, `demandType`, `targetRepositories`). Depois acione o Tiger, revise cada entregável e registre a aprovação em `approvals[]` antes de chamar o próximo agente.
 
-4. **Tiger — Produto**
-   Le a demanda, faz perguntas de esclarecimento, gera `delivery/01-functional-stories.md` (regras `BR-xx`, epicos/stories `EP/ST/FT-xx`, criterios de aceite Gherkin, casos de uso `UC-xx`, rastreabilidade) e define `tiger_review`.
-   **Gate humano:** revisar e registrar `approvals[].stage: tiger_review`.
-
-5. **Turtle — Arquitetura**
-   Exige `graphify-out` do repo alvo e status `tiger_review`. Produz analise de impacto, `delivery/02-tech-spec.md` (contexto, impacto por camada, diagramas Mermaid, decomposicao, riscos, inferencias `INF-xx`) e define `turtle_review`.
-   **Gate humano:** aprovar a spec (`approvals[].stage: turtle_review`). So entao cria branches `<type>/<slug>` nos repos afetados, registra em `branches[]` e passa para `termite_plan`.
-
-6. **Termite — Desenvolvimento**
-   Exige `termite_plan` aprovado e `branches[]` preenchido.
-   - Plan: `delivery/03-implementation-plan.md`. **Gate humano:** `termite_plan`.
-   - Code: TDD (RED -> GREEN -> REFACTOR), uma task por vez, um Conventional Commit por task.
-   - Verify: `delivery/04-verification-report.md` com comandos reais e matriz `AC/BR -> teste -> tipo -> resultado`. Falha volta ao Code (maximo 2 retentativas via `verifyRetries`). **Gate humano:** `termite_verify`.
-   - Graphify e fechamento: humano roda graphify nos repos alterados e confirma (`awaiting_graphify` -> `done`); workspace e movido para `artifacts/archive/<slug>/` (`archived`).
-
-7. **Validar o JSON a cada transicao**
+4. **Validar o JSON a cada transição**
    ```bash
    npx --yes -p ajv-cli@5 -p ajv-formats ajv validate \
      --spec=draft2020 -c ajv-formats \
@@ -57,19 +53,23 @@ Este repositorio nao contem codigo de negocio. O codigo alvo vive em repositorio
      -d artifacts/active/<slug>/demand-context.json
    ```
 
-### Maquina de estados
+## Mapa do repositório
 
-```
-created -> tiger_in_progress -> tiger_review -> turtle_in_progress -> turtle_review
--> termite_plan -> termite_code -> termite_verify -> awaiting_graphify -> done -> archived
-```
+| Caminho | Conteúdo |
+|---|---|
+| `.agentic/` | Skills `tiger`, `turtle`, `termite` e `graphify`; subagents `deep-thinker` e `file-operator`; hooks (`settings.json`, `rtk-rewrite.sh`). |
+| `repos/` | Symlinks para os repositórios alvo, gerados por `scripts/link_dev_repos.py`. Não versionado. |
+| `artifacts/` | Demandas em `active/<slug>/` e `archive/<slug>/`, cada uma com `demand-context.json` e `delivery/01..04-*.md`. |
+| `knowledge/` | Guias por tema (`guides/{commons,backend,database}`), templates e grafo dos repos alvo (`repositories/<repo>/graphify-out/`). |
+| `schemas/` | Contrato JSON do estado da demanda (`demand-context.schema.json`). |
+| `scripts/` | `link_dev_repos.py` e `dev-repos.json` para criar/remover os symlinks de `repos/`. |
+| `docs/` | Fluxo detalhado (`agentic-flow.md`), decisões, manuais e pesquisa. |
+| `graphify-out/` | Grafo do próprio workspace gerado pelo graphify (versionado). |
 
-Cada transicao gera entrada em `history[]` (`{from, to, at, by}`). Aprovacoes humanas ficam em `approvals[]` (`{stage, approver, date}`) nos estagios `tiger_review`, `turtle_review`, `termite_plan`, `termite_verify`.
+## Convenções
 
-## Convencoes
-
-- **Idioma:** entregaveis humanos em pt-BR (`output_language`); IDs, tags, cabecalhos e arquivos de agentes/skills/schema/guides em ingles.
+- **Idioma:** entregáveis humanos em pt-BR (`output_language`); IDs, tags, cabeçalhos e arquivos de agentes/skills/schema/guides em inglês.
 - **Guias (lazy loading):** carregar sempre `knowledge/guides/commons/` e apenas os guias do `demandType` da demanda (`backend`, `frontend`, `database`, `fullstack`).
-- **Model routing:** `deep-thinker` para analise/arquitetura/revisao; `file-operator` para operacoes deterministicas de arquivo, git e comandos. Apenas aliases, nunca IDs fixos de modelo.
-- **Entregaveis:** nomes fixos em `delivery/` (`01-functional-stories.md`, `02-tech-spec.md`, `03-implementation-plan.md`, `04-verification-report.md`).
-- **Referencia completa do fluxo:** `docs/agentic-flow.md`.
+- **Model routing:** `deep-thinker` para análise, arquitetura e revisão; `file-operator` para operações determinísticas de arquivo, git e comandos. Apenas aliases, nunca IDs fixos de modelo.
+- **Entregáveis:** nomes fixos em `delivery/` (`01-functional-stories.md`, `02-tech-spec.md`, `03-implementation-plan.md`, `04-verification-report.md`).
+- **Referências:** fluxo completo em `docs/agentic-flow.md` e mapa visual em `docs/manuals/agentic-workflow-map.html`.

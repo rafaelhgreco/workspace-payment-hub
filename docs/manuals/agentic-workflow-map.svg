@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" role="img" aria-labelledby="fluxo-t fluxo-d">
+<title id="fluxo-t">Fluxo Tiger, Turtle, Termite com gates humanos</title>
+<desc id="fluxo-d">Demanda, comando tiger, gate de revisão, comando turtle, gate de revisão da spec com criação de branch, termite plan, gate do plano, code TDD, verify com retentativa de até duas vezes, gate do verify, graphify manual pelo humano, done e archived.</desc>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5c5c57;--card:#ffffff;--line:#d6d6cf;--gate:#b45309;--gate-bg:#fef3c7;--tiger:#c2410c;--turtle:#15803d;--termite:#1d4ed8;--human:#6b21a8}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29b;--card:#1d1d1b;--line:#3a3a36;--gate:#fbbf24;--gate-bg:#3a2d0b;--tiger:#fb923c;--turtle:#4ade80;--termite:#60a5fa;--human:#c4a1f5}}
+text{fill:var(--fg);font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-anchor:middle}
+.sub{fill:var(--muted);font-size:11px}
+.gl{font-size:11px;font-weight:600;fill:var(--gate)}
+.node rect{fill:var(--card);stroke-width:2.5}
+.tiger rect{stroke:var(--tiger)}
+.turtle rect{stroke:var(--turtle)}
+.termite rect{stroke:var(--termite)}
+.human rect{stroke:var(--human);stroke-dasharray:6 4}
+.gate polygon{fill:var(--gate-bg);stroke:var(--gate);stroke-width:2.5}
+.gate text{font-weight:700;font-size:11px;fill:var(--gate)}
+.edge{fill:none;stroke:var(--muted);stroke-width:2}
+.retry{fill:none;stroke:var(--termite);stroke-width:2;stroke-dasharray:5 4}
+.arrowhead{fill:var(--muted)}
+.bg{fill:var(--card);stroke:var(--line)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="999" height="449" rx="10"/>
+
+<g class="node human" transform="translate(20,40)"><rect width="140" height="60" rx="8"/><text x="70" y="26">Demanda</text><text x="70" y="44" class="sub">texto · arquivo · ticket</text></g>
+<g class="node tiger" transform="translate(200,40)"><rect width="140" height="60" rx="8"/><text x="70" y="26">/tiger</text><text x="70" y="44" class="sub">histórias funcionais</text></g>
+<g class="gate"><text x="450" y="22" class="gl">revisão do Tiger</text><polygon points="395,70 450,35 505,70 450,105"/><text x="450" y="74">GATE</text></g>
+<g class="node turtle" transform="translate(560,40)"><rect width="140" height="60" rx="8"/><text x="70" y="26">/turtle</text><text x="70" y="44" class="sub">tech spec</text></g>
+<g class="gate"><text x="810" y="22" class="gl">revisão da spec + branch</text><polygon points="755,70 810,35 865,70 810,105"/><text x="810" y="74">GATE</text></g>
+
+<g class="node termite" transform="translate(20,200)"><rect width="140" height="60" rx="8"/><text x="70" y="26">/termite · PLAN</text><text x="70" y="44" class="sub">03-implementation-plan</text></g>
+<g class="gate"><text x="270" y="182" class="gl">aprova o plano</text><polygon points="215,230 270,195 325,230 270,265"/><text x="270" y="234">GATE</text></g>
+<g class="node termite" transform="translate(380,200)"><rect width="140" height="60" rx="8"/><text x="70" y="26">CODE · TDD</text><text x="70" y="44" class="sub">RED → GREEN → REFACTOR</text></g>
+<g class="node termite" transform="translate(560,200)"><rect width="140" height="60" rx="8"/><text x="70" y="26">VERIFY</text><text x="70" y="44" class="sub">04-verification-report</text></g>
+<g class="gate"><text x="810" y="182" class="gl">aprova o verify</text><polygon points="755,230 810,195 865,230 810,265"/><text x="810" y="234">GATE</text></g>
+
+<g class="node human" transform="translate(20,380)"><rect width="140" height="60" rx="8"/><text x="70" y="26">Graphify manual</text><text x="70" y="44" class="sub">humano roda e confirma</text></g>
+<g class="node termite" transform="translate(200,380)"><rect width="140" height="60" rx="8"/><text x="70" y="26">done</text><text x="70" y="44" class="sub">graphify confirmado</text></g>
+<g class="node termite" transform="translate(380,380)"><rect width="140" height="60" rx="8"/><text x="70" y="26">archived</text><text x="70" y="44" class="sub">→ artifacts/archive/</text></g>
+
+<path class="edge" d="M160 70 H198" marker-end="url(#ah)"/>
+<path class="edge" d="M340 70 H393" marker-end="url(#ah)"/>
+<path class="edge" d="M505 70 H558" marker-end="url(#ah)"/>
+<path class="edge" d="M700 70 H753" marker-end="url(#ah)"/>
+<path class="edge" d="M810 105 V150 H90 V198" marker-end="url(#ah)"/>
+<path class="edge" d="M160 230 H213" marker-end="url(#ah)"/>
+<path class="edge" d="M325 230 H378" marker-end="url(#ah)"/>
+<path class="edge" d="M520 230 H558" marker-end="url(#ah)"/>
+<path class="edge" d="M700 230 H753" marker-end="url(#ah)"/>
+<path class="retry" d="M630 262 C630 305 450 305 450 262" marker-end="url(#ah)"/>
+<text x="540" y="318" class="sub">falha no verify: volta ao TDD (máx. 2 retentativas)</text>
+<path class="edge" d="M810 265 V335 H90 V378" marker-end="url(#ah)"/>
+<path class="edge" d="M160 410 H198" marker-end="url(#ah)"/>
+<path class="edge" d="M340 410 H378" marker-end="url(#ah)"/>
+</svg>
